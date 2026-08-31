@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kaslim.github.io/music-render-alpha/sitemap.xml

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#081116" />
+    <meta
+      name="description"
+      content="MusicXML Render Alpha 是一款面向创作者的原生 macOS 乐谱到音频表现力渲染科研原型，支持参数化风格、A/B 对比、乐谱预览与可复现输出。"
+    />
+    <meta property="og:title" content="MusicXML Render Alpha" />
+    <meta property="og:description" content="让 MusicXML 不止被演奏，而是被诠释。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kaslim.github.io/music-render-alpha/" />
+    <meta
+      property="og:image"
+      content="https://kaslim.github.io/music-render-alpha/assets/music-render-alpha-app.png"
+    />
+    <title>MusicXML Render Alpha | 表现力渲染科研原型</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="MusicXML Render Alpha 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </span>
+        <span>
+          <strong>MusicXML Render</strong>
+          <small>ALPHA · RESEARCH PREVIEW</small>
+        </span>
+      </a>
+      <nav aria-label="主要导航">
+        <a href="#workflow">工作流</a>
+        <a href="#listen">A/B 试听</a>
+        <a href="#evidence">技术进展</a>
+        <a class="nav-download" href="#download">下载 0.5.0</a>
+      </nav>
+      <button class="menu-button" type="button" aria-label="展开导航" aria-expanded="false" data-menu>
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">
+            <span class="live-dot"></span>
+            苏州市成果转化 PoC · 原生 macOS 科研原型
+          </div>
+          <h1>让乐谱不止被演奏，<br /><em>而是被诠释。</em></h1>
+          <p class="hero-lead">
+            将 MusicXML 转化为可控、可比较、可复现的表现力音频。
+            为作曲家、编曲者和独立创作者提供本地化 A/B 渲染工作台。
+          </p>
+          <div class="hero-actions">
+            <a
+              class="button button-primary"
+              href="https://github.com/kaslim/music-render-alpha/releases/download/v0.5.0/MusicRenderAlpha-0.5.0-macOS-arm64-self-contained.zip"
+              data-download
+            >
+              <span>下载科研演示版</span>
+              <small>macOS · Apple Silicon · 529 MB</small>
+            </a>
+            <a class="button button-quiet" href="#listen">
+              先听 A/B 效果
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <div class="hero-notes" aria-label="版本摘要">
+            <span><b>0.5.0</b> 当前版本</span>
+            <span><b>6</b> 表现风格</span>
+            <span><b>100%</b> 本地处理</span>
+          </div>
+        </div>
+
+        <div class="hero-stage reveal reveal-late">
+          <div class="orbit-label orbit-a">DYNAMICS <b>0.50</b></div>
+          <div class="orbit-label orbit-b">TIMING <b>0.42</b></div>
+          <div class="app-window">
+            <div class="window-chrome" aria-hidden="true">
+              <span class="traffic red"></span>
+              <span class="traffic amber"></span>
+              <span class="traffic green"></span>
+              <span>MusicXML Render Alpha</span>
+            </div>
+            <img
+              src="assets/music-render-alpha-app.png"
+              alt="MusicXML Render Alpha 0.5.0 实机界面，展示风格选择、参数控制和 Version B 波形"
+              width="1169"
+              height="768"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="signal-card" aria-hidden="true">
+            <span>VERSION B</span>
+            <div class="mini-wave">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <b>REPRODUCIBLE</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="manifesto section-pad reveal" aria-label="产品定位">
+        <p class="section-index">01 / PRODUCT</p>
+        <div class="manifesto-grid">
+          <h2>从“正确播放”走向<br />“有表达地演奏”</h2>
+          <div>
+            <p>
+              传统 MIDI 播放只复现音高和节拍。MusicXML Render Alpha 在保留乐谱结构的基础上，
+              将速度、力度和时值变化变成创作者可以理解、试听和保存的控制参数。
+            </p>
+            <p class="microcopy">Import → Adjust → Compare → Export</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="workflow section-pad" id="workflow">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-index">02 / WORKFLOW</p>
+            <h2>一条完整的创作验证路径</h2>
+          </div>
+          <p>不上传乐谱，不切换软件。四步完成从输入到可交付音频。</p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="workflow-card reveal">
+            <span class="card-number">01</span>
+            <div class="workflow-icon score-icon" aria-hidden="true">𝄞</div>
+            <h3>导入乐谱</h3>
+            <p>载入 MusicXML、XML 或 MXL，在本机解析并显示钢琴谱。</p>
+            <small>IMPORT MUSICXML</small>
+          </article>
+          <article class="workflow-card reveal">
+            <span class="card-number">02</span>
+            <div class="knob" aria-hidden="true"><i></i></div>
+            <h3>塑造表达</h3>
+            <p>选择六种风格，调节 Dynamics 与 Timing Elasticity。</p>
+            <small>SHAPE EXPRESSION</small>
+          </article>
+          <article class="workflow-card reveal">
+            <span class="card-number">03</span>
+            <div class="ab-icon" aria-hidden="true"><b>A</b><i></i><b>B</b></div>
+            <h3>A/B 对比</h3>
+            <p>Version A 保留原始基线，Version B 呈现模型生成的表现力版本。</p>
+            <small>COMPARE &amp; ABX</small>
+          </article>
+          <article class="workflow-card reveal">
+            <span class="card-number">04</span>
+            <div class="export-icon" aria-hidden="true">↓</div>
+            <h3>导出留痕</h3>
+            <p>导出 WAV 或 MP3，并记录 seed、参数、历史和文件路径。</p>
+            <small>EXPORT &amp; REPLAY</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="listen section-pad" id="listen">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-index">03 / LISTEN</p>
+            <h2>同一份乐谱，听见表达差异</h2>
+          </div>
+          <p>示例：J. S. Bach · BWV 868。建议佩戴耳机，依次试听 A 与 B。</p>
+        </div>
+
+        <div class="listen-deck reveal" data-player>
+          <div class="track-info">
+            <span class="track-kicker">DETERMINISTIC A/B SAMPLE</span>
+            <h3>Bach · Prelude in B-flat minor</h3>
+            <p>相同音符内容与固定 seed；B 版本加入模型生成的力度与时值表达。</p>
+            <div class="seed"><span>SEED</span><b>CONTENT-DERIVED</b></div>
+          </div>
+
+          <div class="track-versions">
+            <button class="track active" type="button" data-track="a">
+              <span class="version-letter">A</span>
+              <span class="track-copy">
+                <b>Baseline</b>
+                <small>原谱基线 · Nominal performance</small>
+              </span>
+              <span class="play-control" aria-hidden="true">▶</span>
+            </button>
+            <button class="track" type="button" data-track="b">
+              <span class="version-letter version-b">B</span>
+              <span class="track-copy">
+                <b>Expressive</b>
+                <small>表现力渲染 · Model interpretation</small>
+              </span>
+              <span class="play-control" aria-hidden="true">▶</span>
+            </button>
+            <div class="player-progress">
+              <span data-current>0:00</span>
+              <div class="progress-rail"><i data-progress></i></div>
+              <span data-duration>0:41</span>
+            </div>
+          </div>
+
+          <div class="large-wave" aria-hidden="true">
+            <i style="--h:18%"></i><i style="--h:36%"></i><i style="--h:29%"></i><i style="--h:58%"></i>
+            <i style="--h:82%"></i><i style="--h:46%"></i><i style="--h:64%"></i><i style="--h:93%"></i>
+            <i style="--h:71%"></i><i style="--h:52%"></i><i style="--h:38%"></i><i style="--h:66%"></i>
+            <i style="--h:49%"></i><i style="--h:81%"></i><i style="--h:57%"></i><i style="--h:32%"></i>
+            <i style="--h:46%"></i><i style="--h:27%"></i><i style="--h:19%"></i><i style="--h:12%"></i>
+          </div>
+
+          <audio data-a preload="metadata" src="assets/audio/bach-bwv868-version-a.mp3"></audio>
+          <audio data-b preload="metadata" src="assets/audio/bach-bwv868-version-b.mp3"></audio>
+        </div>
+      </section>
+
+      <section class="capabilities section-pad" id="evidence">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-index">04 / ALPHA EVIDENCE</p>
+            <h2>已经完成，不是概念图</h2>
+          </div>
+          <p>当前版本为可独立运行的原生 macOS Alpha，核心链路已经端到端打通。</p>
+        </div>
+
+        <div class="evidence-grid">
+          <article class="evidence-feature reveal">
+            <span>INPUT</span>
+            <h3>MusicXML 导入与乐谱阅读</h3>
+            <p>支持静态谱面、缩放、翻页、全屏，以及 Version A 原始节拍光标跟随。</p>
+          </article>
+          <article class="evidence-feature reveal">
+            <span>CONTROL</span>
+            <h3>六种风格与双参数控制</h3>
+            <p>Balanced、Expressive、Cinematic、Romantic、Baroque、Intimate。</p>
+          </article>
+          <article class="evidence-feature reveal">
+            <span>COMPARE</span>
+            <h3>A/B 播放与 Blind ABX</h3>
+            <p>AVAudioEngine 播放、Loop、波形、进度定位和盲听比较。</p>
+          </article>
+          <article class="evidence-feature reveal">
+            <span>EVIDENCE</span>
+            <h3>确定性复现与会话历史</h3>
+            <p>固定 seed、内容指纹、输出哈希、Render History 和状态恢复。</p>
+          </article>
+          <article class="evidence-feature reveal">
+            <span>OUTPUT</span>
+            <h3>WAV / MP3 真实导出</h3>
+            <p>导出结果写入历史记录，保留 A/B 版本和最近输出信息。</p>
+          </article>
+          <article class="evidence-feature reveal">
+            <span>OFFLINE</span>
+            <h3>完整自包含运行时</h3>
+            <p>Python、模型、PyTorch、FluidSynth 与 LAME 均随 App 提供，无需 Conda。</p>
+          </article>
+        </div>
+
+        <div class="proof-strip reveal" aria-label="验证指标">
+          <div><b>200</b><span>MusicXML 回归测试谱例</span></div>
+          <div><b>6</b><span>表现力风格方向</span></div>
+          <div><b>2× SHA-256</b><span>A/B 输出复现证据</span></div>
+          <div><b>0</b><span>运行时网络上传</span></div>
+        </div>
+      </section>
+
+      <section class="download section-pad" id="download">
+        <div class="download-panel reveal">
+          <div class="download-copy">
+            <p class="section-index">05 / RESEARCH DOWNLOAD</p>
+            <h2>下载 Alpha 0.5.0</h2>
+            <p>
+              面向课题组展示、概念验证答辩与非商业科研评估。
+              安装包为 Apple Silicon 自包含版本，首次渲染无需额外安装 Python 环境。
+            </p>
+            <a
+              class="button button-primary download-wide"
+              href="https://github.com/kaslim/music-render-alpha/releases/download/v0.5.0/MusicRenderAlpha-0.5.0-macOS-arm64-self-contained.zip"
+              data-download
+            >
+              <span>下载 ZIP 安装包</span>
+              <small>Version 0.5.0 · Build 6</small>
+            </a>
+            <p class="checksum">
+              SHA-256<br />
+              <code>419db26456504501ee57003a6439ca8a8321318823b6def7ec2227beaf9f0149</code>
+            </p>
+          </div>
+
+          <div class="requirements">
+            <h3>运行要求</h3>
+            <dl>
+              <div><dt>系统</dt><dd>macOS 13.0 或更高</dd></div>
+              <div><dt>芯片</dt><dd>Apple Silicon · M1/M2/M3/M4</dd></div>
+              <div><dt>下载</dt><dd>约 529 MB</dd></div>
+              <div><dt>磁盘</dt><dd>建议至少 3 GB 可用空间</dd></div>
+              <div><dt>首次渲染</dt><dd>准备运行时约 40–60 秒</dd></div>
+            </dl>
+            <div class="install-note">
+              <b>未公证科研构建</b>
+              <p>解压后拖入 Applications。若系统阻止启动，请在“系统设置 → 隐私与安全性”选择“仍要打开”。</p>
+              <button type="button" class="copy-command" data-copy>
+                <code>xattr -dr com.apple.quarantine "/Applications/MusicRenderAlpha-0.5.0.app"</code>
+                <span>复制命令</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="research-notice reveal">
+          <span>RESEARCH USE ONLY</span>
+          <p>
+            本版本用于非商业科研展示与评估，不作为正式消费软件发布。PianoFlow-base 模型权重依据
+            CC BY-NC-SA 4.0 使用；相关开源组件及许可信息见
+            <a href="licenses.html">第三方许可与归属说明</a>。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <div>
+          <strong>MusicXML Render Alpha</strong>
+          <p>面向创作者的乐谱到音频参数化表现力渲染器</p>
+        </div>
+      </div>
+      <div class="footer-project">
+        <span>POC-25-04 · 2026</span>
+        <p>苏州市具身智能未来教育概念验证中心 · 科研原型</p>
+      </div>
+      <div class="footer-links">
+        <a href="licenses.html">Licenses</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/kaslim/music-render-alpha">GitHub</a>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
